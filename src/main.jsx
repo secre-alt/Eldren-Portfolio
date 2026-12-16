@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
-import { github, email, instagram, image, resume } from './data'
+import { github, instagram, image, resume } from './data'
 import { Icon, Brand, External } from './UI'
 import { Player, Terminal } from './Tools'
 import { Work } from './Work'
 import Design from './Design'
+import Contact from './Contact'
 import { usePage } from './navigation'
 import Landscape from './Landscape'
 import { useMotion, useEntrance } from './motion'
@@ -162,16 +163,18 @@ function Hero({ light }) {
             Dela Cruz<span>.</span>
           </h1>
           <p className="role">
-            Web developer <span>&amp;</span> digital artist
+            <span className="role-part">Web developer</span>{' '}
+            <span className="role-part role-amp">&amp;</span>{' '}
+            <span className="role-part">digital artist</span>
           </p>
           <p className="summary">
-            I led development of <strong>DTC Nexus</strong>, the enrollment and student services app
+            I led development of <strong>DTC EMS</strong>, the enrollment and student services app
             our team built for Danao Technological College. I also design team jerseys, logos and
             digital portraits in Bohol.
           </p>
           <div className="actions">
-            <a href="#dtc-nexus" className="btn primary">
-              Explore DTC Nexus
+            <a href="#dtc-ems" className="btn primary">
+              Explore DTC EMS
             </a>
             <a href="#jerseys" className="btn secondary">
               View designs
@@ -209,11 +212,10 @@ function About() {
             About me<span>.</span>
           </h2>
           <p>
-            I'm studying Information Systems at Danao Technological College. I also serve as
-            president of The Vector, our student organization.
+            I'm studying Information Systems at Danao Technological College.
           </p>
           <p>
-            For DTC Nexus, I went from observing enrollment at the Registrar’s office to designing
+            For DTC EMS, I went from observing enrollment at the Registrar’s office to designing
             the screens and database behind it. Away from the keyboard, I like working out how a
             name or race number will read across the back of a jersey.
           </p>
@@ -232,52 +234,6 @@ function About() {
         <dd>UI design, lettering, digital illustration, team apparel</dd>
       </dl>
     </section>
-  )
-}
-function Contact() {
-  const [message, setMessage] = useState('Copy email')
-  const link = useRef(null)
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(email)
-      setMessage('Copied!')
-    } catch {
-      const range = document.createRange()
-      range.selectNodeContents(link.current)
-      const sel = window.getSelection()
-      sel.removeAllRanges()
-      sel.addRange(range)
-      setMessage('Email selected. Copy it manually.')
-    }
-  }
-  useEffect(() => {
-    const timer = setTimeout(() => setMessage('Copy email'), 4000)
-    return () => clearTimeout(timer)
-  }, [message])
-  return (
-    <footer id="contact">
-      <div className="wrap">
-        <h2>
-          Get in touch<span>.</span>
-        </h2>
-        <p>Have an internship, web project or design in mind?</p>
-        <div className="mail">
-          <a ref={link} href={'mailto:' + email}>
-            {email}
-          </a>
-          <button className="link" onClick={copy} aria-live="polite">
-            <Icon name="copy" size={17} />
-            {message}
-          </button>
-        </div>
-        <div className="bottom">
-          <span>© {new Date().getFullYear()} Eldren Dela Cruz</span>
-          <External href={github}>GitHub</External>
-          <External href={instagram}>Instagram</External>
-          <a href="#home">Back to top</a>
-        </div>
-      </div>
-    </footer>
   )
 }
 function App() {
@@ -306,7 +262,7 @@ function App() {
         <Design route={route} />
         <About />
       </main>
-      <Contact />
+      <Contact route={route} />
     </>
   )
 }

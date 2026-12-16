@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import { base, github } from './data'
+import { github } from './data'
 
 const drawings = {
   close: <path d="m6 6 12 12M6 18 18 6" />,
@@ -36,6 +36,7 @@ const drawings = {
       <path d="m3 6 9 7 9-7" />
     </>
   ),
+  message: <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 8 8 0 0 1-3-.6L4 20l1.6-5.5a8 8 0 0 1-.6-3A7.5 7.5 0 0 1 12.5 4 7.5 7.5 0 0 1 20 11.5Z" fill="currentColor" stroke="none" />,
   copy: (
     <>
       <rect x="8" y="8" width="13" height="13" rx="2" />
@@ -83,10 +84,6 @@ export function Icon({ name, size = 20 }) {
 export function Brand() {
   return (
     <a href="#home" className="brand" aria-label="secre.alt — Eldren Dela Cruz home">
-      <span className="mark">
-        <img src={base + 'logo-green.png'} alt="" />
-        <i style={{ maskImage: 'url("' + base + 'logo-white.png")' }} />
-      </span>
       <span>
         secre<span>.alt</span>
       </span>

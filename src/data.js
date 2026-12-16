@@ -6,8 +6,8 @@ export const instagram = 'https://www.instagram.com/secre_official/'
 export const resume = base + 'Eldren-Dela-Cruz-Resume.pdf'
 export const projects = [
   {
-    id: 'dtc-nexus',
-    name: 'DTC Nexus',
+    id: 'dtc-ems',
+    name: 'DTC EMS',
     tech: 'Laravel, PHP, MariaDB, JavaScript',
     repo: 'centralized_enrollment_for_DTC',
   },

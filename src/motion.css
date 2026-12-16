@@ -158,7 +158,21 @@
       --distance: 24px;
     }
     .intro .role {
+      animation: none;
+    }
+    .intro .role-part {
+      animation: arrive 640ms var(--ease-out) backwards;
+      --initial-opacity: 0;
+      --distance: 0.65em;
+    }
+    .intro .role-part:first-child {
       animation-delay: 125ms;
+    }
+    .intro .role-part:nth-child(2) {
+      animation-delay: 215ms;
+    }
+    .intro .role-part:nth-child(3) {
+      animation-delay: 305ms;
     }
     .intro .summary {
       animation-delay: 185ms;

@@ -4,6 +4,7 @@ import { useLayoutEffect, useState } from 'react'
 // A shared link or a freshly loaded tab has no such history entry.
 const page = crypto.randomUUID?.() || String(Date.now())
 const aliases = {
+  'dtc-nexus': 'dtc-ems',
   work: 'projects',
   skills: 'about',
   experience: 'about',
@@ -86,7 +87,7 @@ export function usePage() {
           return
         }
       }
-      const section = current.returnToStudy ? 'dtc-nexus' : current.section
+      const section = current.returnToStudy ? 'dtc-ems' : current.section
       const target = ['apparel', 'logos', 'artworks'].includes(section) ? 'jerseys' : section
       const element =
         current.filter === 'house-jerseys' && window.matchMedia('(max-width: 700px)').matches

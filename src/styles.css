@@ -139,7 +139,7 @@ h3 {
 }
 h1 span,
 h2 span,
-.role span,
+.role .role-amp,
 .brand span span {
   color: var(--accent);
 }
@@ -242,30 +242,8 @@ header {
   position: relative;
 }
 .brand {
-  gap: 11px;
   font: 700 1.4rem/1 var(--heading);
   letter-spacing: -0.065em;
-}
-.mark {
-  position: relative;
-  width: 45px;
-  height: 31px;
-  overflow: hidden;
-  display: block;
-}
-.mark img,
-.mark i {
-  position: absolute;
-  inset: -30% -6%;
-  width: 112%;
-  height: 162%;
-  object-fit: contain;
-  mask-size: contain;
-  mask-repeat: no-repeat;
-  mask-position: center;
-}
-.mark i {
-  background: var(--ink);
 }
 nav {
   gap: clamp(24px, 3vw, 47px);
@@ -350,6 +328,9 @@ h1 {
   font: 550 clamp(1.36rem, 2vw, 1.88rem)/1.23 var(--heading);
   letter-spacing: -0.04em;
   color: var(--ink);
+}
+.role-part {
+  display: inline-block;
 }
 .summary {
   max-width: 472px;
@@ -1191,20 +1172,238 @@ dd + dt {
 footer {
   background: var(--surface);
   border-top: 1px solid var(--edge);
-  padding-top: 75px;
+  padding-top: 64px;
 }
-footer p {
-  margin: 17px 0;
+.contact-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 350px);
+  gap: clamp(40px, 8vw, 130px);
+  align-items: center;
+  padding-bottom: 56px;
+}
+.contact-intro h2 {
+  max-width: 18ch;
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: 1.04;
+}
+.contact-lead {
+  max-width: 39ch;
+  margin-top: 18px;
+  font-size: 0.96rem;
+  line-height: 1.8;
+}
+.contact-direct {
+  padding-left: 24px;
+  border-left: 1px solid var(--edge);
+}
+.contact-direct > p {
+  font-size: 0.8rem;
 }
 .mail {
-  gap: 24px;
-  flex-wrap: wrap;
-  margin: 25px 0 62px;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
 }
 .mail > a {
-  font: 550 clamp(1.36rem, 3.3vw, 2.5rem) var(--heading);
+  font: 550 clamp(1.08rem, 1.8vw, 1.45rem) var(--heading);
   color: var(--accent);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.mail .link {
+  font-size: 0.78rem;
+  color: var(--dim);
+}
+.mail .link:hover {
+  color: var(--ink);
+}
+.message-launcher {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 9;
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--solid);
+  border-radius: 14px;
+  background: var(--solid);
+  color: #0a0b0c;
+  box-shadow: 0 12px 38px #0008;
+}
+.message-launcher:hover {
+  transform: translateY(-3px);
+  background: #fff;
+  border-color: #fff;
+}
+.message-launcher:active {
+  transform: scale(0.96);
+}
+.dialog.inquiry-dialog {
+  position: fixed;
+  inset: auto max(24px, env(safe-area-inset-right)) calc(max(24px, env(safe-area-inset-bottom)) + 74px) auto;
+  margin: 0;
+  width: min(410px, calc(100vw - 48px));
+  max-height: min(670px, calc(100dvh - 126px));
+  z-index: 10;
+  border-radius: 12px;
+  overflow: auto;
+  box-shadow: 0 18px 54px #0009;
+}
+.inquiry-panel {
+  position: relative;
+}
+.inquiry-dialog .close {
+  top: 12px;
+  right: 12px;
+}
+.inquiry-form {
+  padding: 22px;
+  background: var(--bg);
+  min-width: 0;
+}
+.inquiry-heading {
+  margin-bottom: 20px;
+  padding-right: 44px;
+}
+.inquiry-heading h3 {
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
   letter-spacing: -0.04em;
+}
+.inquiry-heading p {
+  margin-top: 8px;
+  font-size: 0.76rem;
+}
+.inquiry-form fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: 14px;
+}
+.inquiry-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.inquiry-form label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.inquiry-form label > span {
+  color: var(--dim);
+  font-size: 0.74rem;
+  font-weight: 400;
+}
+.inquiry-form :is(input:not([type='hidden']), select, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 8px;
+  padding: 10px 12px;
+  min-height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 0.875rem/1.5 Inter, Arial, sans-serif;
+}
+.inquiry-form :is(input, textarea)::placeholder {
+  color: var(--dim);
+  opacity: 0.8;
+}
+.inquiry-form :is(input, select, textarea):focus-visible {
+  outline-width: 2px;
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+.inquiry-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+.inquiry-form .inquiry-trap {
+  display: none;
+}
+.inquiry-reference {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.inquiry-reference img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 3px;
+}
+.inquiry-reference > div {
+  min-width: 0;
+  flex: 1;
+}
+.inquiry-reference span {
+  display: block;
+  font: 0.6rem var(--mono);
+  color: var(--dim);
+  margin-bottom: 5px;
+}
+.inquiry-reference a {
+  display: block;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.inquiry-reference a:hover {
+  color: var(--accent);
+}
+.inquiry-send {
+  width: 100%;
+  justify-content: space-between;
+  margin-top: 2px;
+}
+.inquiry-send:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+.inquiry-form fieldset:disabled {
+  opacity: 0.7;
+}
+.inquiry-form fieldset:disabled .inquiry-send {
+  cursor: wait;
+}
+.inquiry-status {
+  margin-top: 18px;
+  padding-left: 12px;
+  border-left: 2px solid var(--border);
+  font-size: 0.83rem;
+  line-height: 1.7;
+}
+.inquiry-status:empty {
+  display: none;
+}
+.inquiry-status.success {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.inquiry-status.error {
+  border-color: #ee866d;
+  color: var(--ink);
+}
+.inquiry-note {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--edge);
+  font-size: 0.68rem;
+  line-height: 1.7;
+}
+.inquiry-note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .bottom {
   padding: 28px 0;
@@ -1216,7 +1415,7 @@ footer p {
 .bottom span {
   margin-right: auto;
 }
-html:has(dialog[open]) {
+html:has(dialog[open]:not(.inquiry-dialog)) {
   overflow: hidden;
 }
 .dialog {
@@ -1519,11 +1718,6 @@ html:has(dialog[open]) {
   }
   .brand {
     font-size: 1.17rem;
-    gap: 6px;
-  }
-  .mark {
-    width: 37px;
-    height: 25px;
   }
   .stage {
     aspect-ratio: 1.26;
@@ -1941,8 +2135,37 @@ html:has(dialog[open]) {
     font-size: 0.84rem;
   }
   .mail {
-    gap: 7px;
-    margin-bottom: 43px;
+    margin-bottom: 0;
+  }
+  .contact-intro {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding-bottom: 40px;
+  }
+  .contact-intro h2 {
+    max-width: 16ch;
+  }
+  .contact-lead {
+    margin-top: 18px;
+  }
+  .contact-direct {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .inquiry-form :is(input:not([type='hidden']), select, textarea) {
+    font-size: 1rem;
+  }
+  .message-launcher {
+    width: 56px;
+    height: 56px;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .dialog.inquiry-dialog {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + 68px);
+    width: min(410px, calc(100vw - 24px));
+    max-height: calc(100dvh - 100px);
   }
   .bottom {
     gap: 16px;

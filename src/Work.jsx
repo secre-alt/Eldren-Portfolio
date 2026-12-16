@@ -120,7 +120,7 @@ function Nexus({ p, details }) {
         <button
           className="stage"
           onClick={() => setZoom(0)}
-          aria-label="Explore DTC Nexus screens"
+          aria-label="Explore DTC EMS screens"
           aria-haspopup="dialog"
         >
           <span className="desktop">
@@ -145,7 +145,7 @@ function Nexus({ p, details }) {
         </button>
       </div>
       <div className="study" id="case-study" tabIndex={-1} hidden={!details}>
-        <div className="label">DTC Nexus · Enrollment</div>
+        <div className="label">DTC EMS · Enrollment</div>
         <h4>I uploaded my payment proof. Why is my enrollment still pending?</h4>
         <div className="columns">
           <p>
@@ -165,8 +165,7 @@ function Nexus({ p, details }) {
           ))}
         </div>
         <p className="note">
-          These screenshots show separate sample records from our local build. Some still use the
-          earlier DTC EMS name.
+          These screenshots show separate sample records from our local build.
         </p>
         <div className="columns">
           <div>
@@ -216,7 +215,7 @@ function Nexus({ p, details }) {
           <button
             className="link"
             onClick={() => {
-              document.querySelector('#dtc-nexus [aria-controls]').focus({ preventScroll: true })
+              document.querySelector('#dtc-ems [aria-controls]').focus({ preventScroll: true })
               location.hash = p.id
             }}
           >
@@ -226,11 +225,11 @@ function Nexus({ p, details }) {
       </div>
       {zoom !== null && (
         <Viewer
-          title="DTC Nexus"
+          title="DTC EMS"
           items={screens.map(([src, name, caption]) => ({ src: image(src), name, caption }))}
           initial={zoom}
           close={() => setZoom(null)}
-          note="Local build · Sample data · Earlier DTC EMS branding"
+          note="Local build · Sample data"
         />
       )}
     </article>

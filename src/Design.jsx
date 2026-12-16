@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useLayoutEffect } from 'react'
-import { designs, houses, logos, portraits, email, instagram } from './data'
+import { designs, houses, logos, portraits, instagram } from './data'
 import { openPiece, replacePiece, leavePiece } from './navigation'
 import { Dialog, Icon, External } from './UI'
 import { useEntrance } from './motion'
@@ -76,8 +76,6 @@ function CopyLink() {
 function DesignViewer({ item, pieces, title, collection, choose, close }) {
   const index = pieces.indexOf(item)
   const move = (delta) => choose(pieces[(index + delta + pieces.length) % pieces.length])
-  const ask =
-    'mailto:' + email + '?subject=' + encodeURIComponent('Design inquiry — ' + label(item))
   return (
     <Dialog
       title={title + ' design viewer'}
@@ -120,7 +118,7 @@ function DesignViewer({ item, pieces, title, collection, choose, close }) {
             Compare all 4 jerseys
           </button>
         )}
-        <a className="link" href={ask}>
+        <a className="link" href={'#contact/' + item.id}>
           <Icon name="mail" size={16} /> Discuss a design
         </a>
         <CopyLink key={item.id} />
