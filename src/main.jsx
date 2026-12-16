@@ -284,7 +284,7 @@ function App() {
         <Design route={route} />
         <About />
       </main>
-      <Contact route={route} />
+      <Contact />
     </>
   )
 }

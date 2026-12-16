@@ -1,5 +1,6 @@
 export const base = import.meta.env.BASE_URL
 export const image = (name) => base + 'img/' + name
+export const messenger = 'https://m.me/rencruxx'
 export const email = 'rhendel145@gmail.com'
 export const github = 'https://github.com/secre-alt'
 export const instagram = 'https://www.instagram.com/secre_official/'

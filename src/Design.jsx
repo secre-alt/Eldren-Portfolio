@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useLayoutEffect } from 'react'
-import { designs, houses, logos, portraits, instagram } from './data'
+import { designs, houses, logos, portraits, instagram, messenger } from './data'
 import { openPiece, replacePiece, leavePiece } from './navigation'
 import { Dialog, Icon, External } from './UI'
 import { useEntrance } from './motion'
@@ -118,9 +118,9 @@ function DesignViewer({ item, pieces, title, collection, choose, close }) {
             Compare all 4 jerseys
           </button>
         )}
-        <a className="link" href={'#contact/' + item.id}>
-          <Icon name="mail" size={16} /> Discuss a design
-        </a>
+        <External className="link" href={messenger}>
+          <Icon name="message" size={16} /> Discuss on Messenger
+        </External>
         <CopyLink key={item.id} />
       </div>
     </Dialog>

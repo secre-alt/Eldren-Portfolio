@@ -1257,170 +1257,6 @@ footer {
 .message-launcher:active {
   transform: scale(0.96);
 }
-.dialog.inquiry-dialog {
-  position: fixed;
-  inset: auto max(24px, env(safe-area-inset-right)) calc(max(24px, env(safe-area-inset-bottom)) + 74px) auto;
-  margin: 0;
-  width: min(410px, calc(100vw - 48px));
-  max-height: min(670px, calc(100dvh - 126px));
-  z-index: 10;
-  border-radius: 12px;
-  overflow: auto;
-  box-shadow: 0 18px 54px #0009;
-}
-.inquiry-panel {
-  position: relative;
-}
-.inquiry-dialog .close {
-  top: 12px;
-  right: 12px;
-}
-.inquiry-form {
-  padding: 22px;
-  background: var(--bg);
-  min-width: 0;
-}
-.inquiry-heading {
-  margin-bottom: 20px;
-  padding-right: 44px;
-}
-.inquiry-heading h3 {
-  font-size: clamp(1.2rem, 2vw, 1.5rem);
-  letter-spacing: -0.04em;
-}
-.inquiry-heading p {
-  margin-top: 8px;
-  font-size: 0.76rem;
-}
-.inquiry-form fieldset {
-  padding: 0;
-  border: 0;
-  margin: 0;
-  min-width: 0;
-  display: grid;
-  gap: 14px;
-}
-.inquiry-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-}
-.inquiry-form label {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 500;
-}
-.inquiry-form label > span {
-  color: var(--dim);
-  font-size: 0.74rem;
-  font-weight: 400;
-}
-.inquiry-form :is(input:not([type='hidden']), select, textarea) {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  margin-top: 8px;
-  padding: 10px 12px;
-  min-height: 42px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--ink);
-  font: 0.875rem/1.5 Inter, Arial, sans-serif;
-}
-.inquiry-form :is(input, textarea)::placeholder {
-  color: var(--dim);
-  opacity: 0.8;
-}
-.inquiry-form :is(input, select, textarea):focus-visible {
-  outline-width: 2px;
-  outline-offset: 2px;
-  border-color: var(--accent);
-}
-.inquiry-form textarea {
-  resize: vertical;
-  min-height: 100px;
-}
-.inquiry-form .inquiry-trap {
-  display: none;
-}
-.inquiry-reference {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px;
-  border: 1px solid var(--edge);
-  border-radius: 6px;
-  background: var(--surface);
-}
-.inquiry-reference img {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
-  border-radius: 3px;
-}
-.inquiry-reference > div {
-  min-width: 0;
-  flex: 1;
-}
-.inquiry-reference span {
-  display: block;
-  font: 0.6rem var(--mono);
-  color: var(--dim);
-  margin-bottom: 5px;
-}
-.inquiry-reference a {
-  display: block;
-  font-size: 0.8rem;
-  overflow-wrap: anywhere;
-}
-.inquiry-reference a:hover {
-  color: var(--accent);
-}
-.inquiry-send {
-  width: 100%;
-  justify-content: space-between;
-  margin-top: 2px;
-}
-.inquiry-send:disabled {
-  cursor: default;
-  opacity: 0.75;
-}
-.inquiry-form fieldset:disabled {
-  opacity: 0.7;
-}
-.inquiry-form fieldset:disabled .inquiry-send {
-  cursor: wait;
-}
-.inquiry-status {
-  margin-top: 18px;
-  padding-left: 12px;
-  border-left: 2px solid var(--border);
-  font-size: 0.83rem;
-  line-height: 1.7;
-}
-.inquiry-status:empty {
-  display: none;
-}
-.inquiry-status.success {
-  border-color: var(--accent);
-  color: var(--ink);
-}
-.inquiry-status.error {
-  border-color: #ee866d;
-  color: var(--ink);
-}
-.inquiry-note {
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid var(--edge);
-  font-size: 0.68rem;
-  line-height: 1.7;
-}
-.inquiry-note a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 .bottom {
   padding: 28px 0;
   gap: 24px;
@@ -1431,7 +1267,7 @@ footer {
 .bottom span {
   margin-right: auto;
 }
-html:has(dialog[open]:not(.inquiry-dialog)) {
+html:has(dialog[open]) {
   overflow: hidden;
 }
 .dialog {
@@ -2155,20 +1991,11 @@ html:has(dialog[open]:not(.inquiry-dialog)) {
     gap: 16px;
     padding-bottom: 40px;
   }
-  .inquiry-form :is(input:not([type='hidden']), select, textarea) {
-    font-size: 1rem;
-  }
   .message-launcher {
     width: 56px;
     height: 56px;
     right: max(16px, env(safe-area-inset-right));
     bottom: max(16px, env(safe-area-inset-bottom));
-  }
-  .dialog.inquiry-dialog {
-    right: max(12px, env(safe-area-inset-right));
-    bottom: calc(max(16px, env(safe-area-inset-bottom)) + 68px);
-    width: min(410px, calc(100vw - 24px));
-    max-height: calc(100dvh - 100px);
   }
   .bottom {
     gap: 16px;
