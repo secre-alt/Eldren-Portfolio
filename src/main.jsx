@@ -9,6 +9,7 @@ import Contact from './Contact'
 import { usePage } from './navigation'
 import Landscape from './Landscape'
 import { useMotion, useEntrance } from './motion'
+import { roleText, nextTypingFrame } from './typing'
 import './fonts.css'
 import './styles.css'
 import './motion.css'
@@ -145,6 +146,25 @@ function Clock({ motion, toggleMotion }) {
 }
 function Hero({ light }) {
   const { motion, toggleMotion } = useMotion()
+  const [typedLength, setTypedLength] = useState(motion ? 0 : roleText.length)
+  useEffect(() => {
+    if (!motion) {
+      setTypedLength(roleText.length)
+      return
+    }
+    let frame = { length: 0, deleting: false }
+    let timer
+    setTypedLength(0)
+    const type = () => {
+      frame = nextTypingFrame(frame, roleText.length)
+      setTypedLength(frame.length)
+      timer = setTimeout(type, frame.delay)
+    }
+    timer = setTimeout(type, 400)
+    return () => clearTimeout(timer)
+  }, [motion])
+  const typed = roleText.slice(0, typedLength)
+  const amp = roleText.indexOf('&')
   return (
     <section className="hero" id="home" aria-labelledby="name">
       <div className="wrap hero-in">
@@ -163,9 +183,11 @@ function Hero({ light }) {
             Dela Cruz<span>.</span>
           </h1>
           <p className="role">
-            <span className="role-part">Web developer</span>{' '}
-            <span className="role-part role-amp">&amp;</span>{' '}
-            <span className="role-part">digital artist</span>
+            <span className="role-accessible">Web developer and digital artist</span>
+            <span className="role-measure" aria-hidden="true">{roleText}</span>
+            <span className="role-typed" aria-hidden="true">
+              {typed.slice(0, amp)}{typed.length > amp && <span className="role-amp">&amp;</span>}{typed.slice(amp + 1)}<span className="role-cursor">|</span>
+            </span>
           </p>
           <p className="summary">
             I led development of <strong>DTC EMS</strong>, the enrollment and student services app

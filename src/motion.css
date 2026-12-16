@@ -121,6 +121,11 @@
     translate: 0 8px;
   }
 }
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   :where(:root[data-motion='on']) {
@@ -160,19 +165,9 @@
     .intro .role {
       animation: none;
     }
-    .intro .role-part {
-      animation: arrive 640ms var(--ease-out) backwards;
-      --initial-opacity: 0;
-      --distance: 0.65em;
-    }
-    .intro .role-part:first-child {
-      animation-delay: 125ms;
-    }
-    .intro .role-part:nth-child(2) {
-      animation-delay: 215ms;
-    }
-    .intro .role-part:nth-child(3) {
-      animation-delay: 305ms;
+    .intro .role-cursor {
+      display: inline;
+      animation: cursor-blink 1s steps(1, end) infinite;
     }
     .intro .summary {
       animation-delay: 185ms;
