@@ -257,6 +257,28 @@ nav a,
   color: var(--dim);
   font-weight: 500;
 }
+.dialog.contact-options {
+  inset: auto max(16px, env(safe-area-inset-right)) calc(max(24px, env(safe-area-inset-bottom)) + 76px) auto;
+  margin: 0;
+  width: min(340px, calc(100vw - 32px));
+  max-height: calc(100dvh - 124px);
+}
+.contact-options .inside {
+  padding: 28px 24px 24px;
+}
+.contact-options h3 {
+  padding-right: 44px;
+  font-size: 1.5rem;
+}
+.contact-options p {
+  margin-top: 12px;
+  font-size: 0.9rem;
+}
+.contact-channels {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+}
 nav a {
   padding: 12px 0;
 }

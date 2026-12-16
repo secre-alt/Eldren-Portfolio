@@ -1,10 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 import { email, github, instagram, messenger } from './data'
-import { Icon, External } from './UI'
+import { Dialog, Icon, External } from './UI'
 
-export default function Contact() {
+export default function Contact({ route = {} }) {
+  const [open, setOpen] = useState(route.section === 'contact' && Boolean(route.filter))
   const [message, setMessage] = useState('')
   const link = useRef(null)
+  const launcher = useRef(null)
+
+  useEffect(() => {
+    if (route.section === 'contact' && route.filter) setOpen(true)
+  }, [route.hash])
+
+  function close() {
+    setOpen(false)
+    launcher.current?.focus({ preventScroll: true })
+  }
 
   useEffect(() => {
     if (!message) return
@@ -34,7 +45,7 @@ export default function Contact() {
           <div>
             <p className="design-eyebrow">Have something in mind?</p>
             <h2 id="contact-title">Let’s create something<span>.</span></h2>
-            <p className="contact-lead">Need a website, team jersey, logo, or digital portrait? Message me on Messenger to get started.</p>
+            <p className="contact-lead">Need a website, team jersey, logo, or digital portrait? Reach out by email or Messenger to get started.</p>
           </div>
           <div className="contact-direct">
             <div className="mail">
@@ -54,9 +65,23 @@ export default function Contact() {
         </div>
       </div>
     </footer>
-    <External href={messenger} className="message-launcher" aria-label="Message me on Messenger (opens in a new tab)" title="Message me on Messenger">
+    <button ref={launcher} type="button" className="message-launcher" aria-label="Choose how to contact me" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>
       <Icon name="message" size={28} />
-    </External>
+    </button>
+    {open && (
+      <Dialog title="Let’s talk" kind="contact-options" close={close}>
+        <h3>Let’s talk<span>.</span></h3>
+        <p>Choose how you’d like to get in touch.</p>
+        <div className="contact-channels">
+          <External href={messenger} className="btn primary" data-focus onClick={close}>
+            <Icon name="message" size={20} /> Messenger
+          </External>
+          <a href={'mailto:' + email} className="btn" onClick={close}>
+            <Icon name="mail" size={20} /> Email
+          </a>
+        </div>
+      </Dialog>
+    )}
     </>
   )
 }

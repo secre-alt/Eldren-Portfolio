@@ -30,7 +30,7 @@ For Vercel, select the directory containing package.json as the project root. Us
 - `src/Landscape.jsx` and `src/hills.js` draw the sky, sun and terrain once on load and again on theme changes. CSS moves the layers. The sky responds to a mouse or trackpad and its stars pause when the landscape leaves the viewport.
 - `src/motion.css` controls the timing of the sunrise, section entrances and interactive transitions. `src/motion.js` observes sections and saves the motion switch setting in this browser. The switch sits next to the Bohol clock. System reduced motion overrides the saved setting and hides the switch.
 - `src/Tools.jsx` contains the optional soundtrack and command panel. `src/UI.jsx` contains shared dialogs, links and icons.
-- `src/Contact.jsx` keeps the footer compact and links the floating message icon to Messenger. Artwork viewer inquiries use the same Messenger URL from `src/data.js`; clients can copy an artwork link to share in chat. Email remains available in the footer.
+- `src/Contact.jsx` keeps the footer compact and opens a compact email/Messenger chooser from the floating message icon and artwork inquiry links. The Messenger URL is in `src/data.js`; clients can copy an artwork link to share in chat. Email remains available in the footer.
 - `public/Eldren-Dela-Cruz-Resume.pdf` is the downloadable résumé. Edit `resume/Eldren-Dela-Cruz-Resume.html` and print it to PDF at A4 size with browser headers and footers disabled when your experience changes; keep the PDF filename so existing site links continue to work. The site's canonical link and Open Graph tags use https://my-portfolio-uwrv.vercel.app/. If the domain changes, update `index.html`. The 1200 × 630 preview is `public/og.png`.
 - `public/img/` includes original mockups, the supplied HIPOS screen sheet and synthetic capstone screenshots from the local test build at af2691c. Earlier branding remains visible in these captures. The 261-student evaluation covers a different, deployed build. Keep those claims separate when updating the case study.
 - Logo thumbnails in `public/img/thumbs/` are 960 px WebP copies. The viewer links to the original PNGs. Use the actual image format for filenames. New portrait names are descriptive gallery titles.
@@ -52,7 +52,7 @@ For Vercel, select the directory containing package.json as the project root. Us
 
 Run `node tools/check-design.mjs` to check collection counts, apparel filters, all 28 design viewer links, and the featured logo colorway. This checks rendered markup; use the browser checks below to verify layout and interactions.
 
-Run `node tools/check-contact.mjs` for the Messenger launcher, email fallback, and all artwork viewer contact links. Check that Messenger opens the intended account on desktop and mobile; this test does not log in or send messages.
+Run `node tools/check-contact.mjs` for the contact chooser, both contact channels, and all artwork viewer contact links. Check that Messenger opens the intended account on desktop and mobile; this test does not log in or send messages.
 
 Check the layout and keyboard focus at phone, tablet and desktop widths. Open the case study, view a screen at full size and return with Escape. Check all 15 apparel designs, the four logo images and all nine portraits. Filter the apparel, navigate each viewer using the left and right arrow keys and click an image to open the original. Try `open dtc-ems`, `skills`, `intro` and `theme` in the terminal. Verify the email, résumé, public repository and external demo links from the deployed site.
 
