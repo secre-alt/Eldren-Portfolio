@@ -19,7 +19,7 @@ export default function Contact({ route }) {
   const [reference, setReference] = useState(selected || null)
   const [service, setService] = useState(serviceFor(selected))
   const [status, setStatus] = useState('')
-  const [message, setMessage] = useState('Copy email')
+  const [message, setMessage] = useState('')
   const link = useRef(null)
   const name = useRef(null)
   const dialog = useRef(null)
@@ -68,15 +68,15 @@ export default function Contact({ route }) {
     }
   }, [open])
   useEffect(() => {
-    if (message === 'Copy email') return
-    const timer = setTimeout(() => setMessage('Copy email'), 4000)
+    if (!message) return
+    const timer = setTimeout(() => setMessage(''), 4000)
     return () => clearTimeout(timer)
   }, [message])
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(email)
-      setMessage('Email copied')
+      setMessage('Copied!')
     } catch {
       const range = document.createRange()
       range.selectNodeContents(link.current)
@@ -133,17 +133,17 @@ export default function Contact({ route }) {
         <div className="contact-intro">
           <div>
             <p className="design-eyebrow">Have something in mind?</p>
-            <h2 id="contact-title">Let’s work on your next project<span>.</span></h2>
+            <h2 id="contact-title">Let’s create something<span>.</span></h2>
             <p className="contact-lead">Need a website, team jersey, logo, or digital portrait? Send me a message to get started.</p>
           </div>
           <div className="contact-direct">
-            <p>Or email me directly</p>
             <div className="mail">
               <a ref={link} href={'mailto:' + email}>{email}</a>
-              <button className="link" onClick={copy} aria-live="polite">
-                <Icon name="copy" size={15} /> {message}
+              <button type="button" className="icon" onClick={copy} aria-label="Copy email address" title="Copy email">
+                <Icon name="copy" size={18} />
               </button>
             </div>
+            <p className="copy-status" role="status">{message}</p>
           </div>
         </div>
         <div className="bottom">

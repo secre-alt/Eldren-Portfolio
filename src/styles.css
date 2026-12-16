@@ -1189,51 +1189,50 @@ dd + dt {
 footer {
   background: var(--surface);
   border-top: 1px solid var(--edge);
-  padding-top: 64px;
+  padding-top: 40px;
 }
 .contact-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 350px);
-  gap: clamp(40px, 8vw, 130px);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px;
   align-items: center;
-  padding-bottom: 56px;
+  padding-bottom: 40px;
 }
 .contact-intro h2 {
-  max-width: 18ch;
-  font-size: clamp(2.5rem, 4vw, 3.5rem);
-  line-height: 1.04;
-}
-.contact-lead {
-  max-width: 39ch;
-  margin-top: 18px;
-  font-size: 0.96rem;
-  line-height: 1.8;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.15;
 }
 .contact-direct {
-  padding-left: 24px;
-  border-left: 1px solid var(--edge);
+  position: relative;
+  min-width: 0;
 }
-.contact-direct > p {
+.contact-lead {
+  max-width: 48ch;
+  margin-top: 14px;
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+.copy-status {
+  position: absolute;
+  top: 100%;
+  left: 0;
   font-size: 0.8rem;
 }
 .mail {
-  align-items: flex-start;
-  flex-direction: column;
-  gap: 6px;
-  margin-top: 8px;
+  align-items: center;
+  gap: 12px;
 }
 .mail > a {
+  min-width: 0;
   font: 550 clamp(1.08rem, 1.8vw, 1.45rem) var(--heading);
   color: var(--accent);
   letter-spacing: -0.035em;
   overflow-wrap: anywhere;
 }
-.mail .link {
-  font-size: 0.78rem;
-  color: var(--dim);
-}
-.mail .link:hover {
-  color: var(--ink);
+.mail .icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
 }
 .message-launcher {
   position: fixed;
@@ -2151,23 +2150,10 @@ html:has(dialog[open]:not(.inquiry-dialog)) {
     padding: 8px 12px;
     font-size: 0.84rem;
   }
-  .mail {
-    margin-bottom: 0;
-  }
   .contact-intro {
     grid-template-columns: 1fr;
-    gap: 26px;
+    gap: 16px;
     padding-bottom: 40px;
-  }
-  .contact-intro h2 {
-    max-width: 16ch;
-  }
-  .contact-lead {
-    margin-top: 18px;
-  }
-  .contact-direct {
-    padding-left: 0;
-    border-left: 0;
   }
   .inquiry-form :is(input:not([type='hidden']), select, textarea) {
     font-size: 1rem;
@@ -2191,7 +2177,7 @@ html:has(dialog[open]:not(.inquiry-dialog)) {
     width: 100%;
   }
   footer {
-    padding-top: 46px;
+    padding-top: 32px;
   }
   .inside {
     padding: 22px;
