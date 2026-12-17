@@ -4,6 +4,7 @@ export const messenger = 'https://m.me/rencruxx'
 export const email = 'rhendel145@gmail.com'
 export const github = 'https://github.com/secre-alt'
 export const instagram = 'https://www.instagram.com/secre_official/'
+export const linkedin = 'https://www.linkedin.com/in/eldren-dela-cruz-8a0858335/'
 export const resume = base + 'Eldren-Dela-Cruz-Resume.pdf'
 export const projects = [
   {

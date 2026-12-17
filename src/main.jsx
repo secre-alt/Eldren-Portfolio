@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
-import { github, instagram, image, resume } from './data'
+import { github, instagram, linkedin, image, resume } from './data'
 import { Icon, Brand, External } from './UI'
 import { Player, Terminal } from './Tools'
 import { Work } from './Work'
@@ -210,6 +210,9 @@ function Hero({ light }) {
               </External>
               <External className="icon" aria-label="Instagram" href={instagram}>
                 <Icon name="insta" />
+              </External>
+              <External className="icon" aria-label="LinkedIn" href={linkedin}>
+                <Icon name="linkedin" />
               </External>
             </div>
           </div>

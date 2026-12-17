@@ -10,7 +10,7 @@ const server = await createServer({ server: { middlewareMode: true }, appType: '
 try {
   const { default: Contact } = await server.ssrLoadModule('/src/Contact.jsx')
   const { default: Design } = await server.ssrLoadModule('/src/Design.jsx')
-  const { designs, houses, logos, portraits, email, messenger } = await server.ssrLoadModule('/src/data.js')
+  const { designs, houses, logos, portraits, email, messenger, linkedin } = await server.ssrLoadModule('/src/data.js')
   assert.equal(messenger, 'https://m.me/rencruxx')
   const html = renderToStaticMarkup(createElement(Contact))
   const launcher = html.match(/<button[^>]*class="message-launcher"[^>]*>/)?.[0]
@@ -19,6 +19,7 @@ try {
   assert.ok(launcher.includes('aria-expanded="false"'))
   assert.ok(!html.includes(`href="${messenger}"`), 'Messenger is only offered after opening the chooser')
   assert.ok(html.includes(`href="mailto:${email}"`), 'Email remains available in the footer')
+  assert.ok(html.includes(`href="${linkedin}"`), 'LinkedIn profile remains available in the footer')
   const options = renderToStaticMarkup(createElement(Contact, { route: { section: 'contact', filter: 'options' } }))
   assert.ok(options.includes('class="dialog contact-options"'))
   assert.ok(options.includes(`href="${messenger}"`))

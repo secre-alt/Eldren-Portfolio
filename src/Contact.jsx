@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { email, github, instagram, messenger } from './data'
+import { email, github, instagram, linkedin, messenger } from './data'
 import { Dialog, Icon, External } from './UI'
 
 export default function Contact({ route = {} }) {
@@ -61,6 +61,7 @@ export default function Contact({ route = {} }) {
           <span>© {new Date().getFullYear()} Eldren Dela Cruz</span>
           <External href={github}>GitHub</External>
           <External href={instagram}>Instagram</External>
+          <External href={linkedin}>LinkedIn</External>
           <a href="#home">Back to top</a>
         </div>
       </div>

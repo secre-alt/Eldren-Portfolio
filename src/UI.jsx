@@ -57,6 +57,12 @@ const drawings = {
       <circle cx="17.6" cy="6.5" r=".8" fill="currentColor" />
     </>
   ),
+  linkedin: (
+    <>
+      <path d="M4 9v11M4 4v.01M9 20V9m0 5.5c0-3.5 7-3.5 7 0V20M16 14.5V9" />
+      <rect x="1" y="1" width="22" height="22" rx="4" />
+    </>
+  ),
   pin: (
     <>
       <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" />
