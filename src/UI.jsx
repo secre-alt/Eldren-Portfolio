@@ -59,8 +59,9 @@ const drawings = {
   ),
   linkedin: (
     <>
-      <path d="M4 9v11M4 4v.01M9 20V9m0 5.5c0-3.5 7-3.5 7 0V20M16 14.5V9" />
-      <rect x="1" y="1" width="22" height="22" rx="4" />
+      <rect x="2" y="2" width="20" height="20" rx="3" />
+      <path d="M6.5 9v9M6.5 5.8v.01" strokeWidth="2.4" />
+      <path d="M10.5 18v-9m0 4.1c0-3.1 7-3.1 7 0V18" strokeWidth="2.4" />
     </>
   ),
   pin: (
