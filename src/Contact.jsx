@@ -59,9 +59,15 @@ export default function Contact({ route = {} }) {
         </div>
         <div className="bottom">
           <span>© {new Date().getFullYear()} Eldren Dela Cruz</span>
-          <External href={github}>GitHub</External>
-          <External href={instagram}>Instagram</External>
-          <External href={linkedin}>LinkedIn</External>
+          <External className="footer-social" href={github} aria-label="GitHub" title="GitHub">
+            <Icon name="github" size={18} />
+          </External>
+          <External className="footer-social" href={instagram} aria-label="Instagram" title="Instagram">
+            <Icon name="insta" size={18} />
+          </External>
+          <External className="footer-social" href={linkedin} aria-label="LinkedIn" title="LinkedIn">
+            <Icon name="linkedin" size={18} />
+          </External>
           <a href="#home">Back to top</a>
         </div>
       </div>
@@ -80,6 +86,12 @@ export default function Contact({ route = {} }) {
           <a href={'mailto:' + email} className="btn" onClick={close}>
             <Icon name="mail" size={20} /> Email
           </a>
+          <External href={instagram} className="btn" onClick={close}>
+            <Icon name="insta" size={20} /> Instagram
+          </External>
+          <External href={linkedin} className="btn" onClick={close}>
+            <Icon name="linkedin" size={20} /> LinkedIn
+          </External>
         </div>
       </Dialog>
     )}

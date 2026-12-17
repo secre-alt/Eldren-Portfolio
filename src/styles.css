@@ -1289,6 +1289,14 @@ footer {
 .bottom span {
   margin-right: auto;
 }
+.bottom .footer-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  text-decoration: none;
+}
 html:has(dialog[open]) {
   overflow: hidden;
 }
