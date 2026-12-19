@@ -19,6 +19,7 @@
   --bar: 80px;
   color-scheme: dark;
   scroll-padding-top: calc(var(--bar) + 22px);
+  scrollbar-gutter: stable;
   background: var(--bg);
   color: var(--ink);
   accent-color: var(--accent);
