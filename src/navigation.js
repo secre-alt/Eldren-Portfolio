@@ -59,6 +59,9 @@ export function usePage() {
           next.focusPiece = prev.viewer
         } else if (prev.hash === 'case-study' && !next.hash) {
           next.returnToStudy = true
+        } else if (!prev.viewer && !next.viewer) {
+          // A plain in-page jump (nav link, terminal command): glide there.
+          next.smooth = true
         }
         return next
       })
@@ -93,13 +96,14 @@ export function usePage() {
         current.filter === 'house-jerseys' && window.matchMedia('(max-width: 700px)').matches
           ? document.querySelector('#apparel .gallery-heading')
           : document.getElementById(target || 'home')
-      element?.scrollIntoView({ behavior: 'instant' })
+      const glide = current.smooth && document.documentElement.dataset.motion === 'on'
+      element?.scrollIntoView({ behavior: glide ? 'smooth' : 'instant' })
       if (target === 'case-study') element?.focus({ preventScroll: true })
       if (current.returnToStudy)
         document.querySelector('[aria-controls="case-study"]')?.focus({ preventScroll: true })
     }
     scroll()
-    if (document.fonts.status !== 'loaded') {
+    if (!current.smooth && document.fonts.status !== 'loaded') {
       let stale = false
       document.fonts.ready.then(() => {
         if (!stale) scroll()

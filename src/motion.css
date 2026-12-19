@@ -314,3 +314,29 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Scrolling: smooth anchor jumps and a reading-progress line under the header. */
+:root[data-motion='on'] {
+  scroll-behavior: smooth;
+}
+header::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  :root[data-motion='on'] header::before {
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+  @keyframes scroll-progress {
+    to {
+      transform: scaleX(1);
+    }
+  }
+}

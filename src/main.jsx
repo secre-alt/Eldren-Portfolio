@@ -22,7 +22,10 @@ function Header({ light, toggle }) {
   const header = useRef(null),
     trigger = useRef(null)
   useEffect(() => {
+    // Read layout at most once per frame instead of on every scroll event.
+    let frame = 0
     const update = () => {
+      frame = 0
       const last = window.scrollY + window.innerHeight >= document.body.offsetHeight - 10
       setSection(
         last
@@ -30,15 +33,23 @@ function Header({ light, toggle }) {
           : Object.keys(links)
               .filter(
                 (id) =>
-                  document.getElementById(id).getBoundingClientRect().top <
+                  document.getElementById(id)?.getBoundingClientRect().top <
                   window.innerHeight * 0.34,
               )
               .pop(),
       )
     }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
     update()
-    window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
   }, [])
   useEffect(() => {
     if (!menu) return
