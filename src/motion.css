@@ -97,8 +97,8 @@
 }
 @keyframes arrive {
   from {
-    opacity: var(--initial-opacity, 0.96);
-    translate: 0 var(--distance, 20px);
+    opacity: var(--initial-opacity, 0.12);
+    translate: 0 var(--distance, 34px);
   }
 }
 @keyframes fade-in {
@@ -185,7 +185,7 @@
       --initial-opacity: 0.35;
     }
     [data-enter] {
-      animation: arrive 550ms var(--ease-out) backwards;
+      animation: arrive 760ms var(--ease-out) backwards;
     }
     .stage[data-enter] {
       animation-duration: 800ms;
@@ -337,6 +337,61 @@ header::before {
   @keyframes scroll-progress {
     to {
       transform: scaleX(1);
+    }
+  }
+}
+
+/* Scroll-linked depth: the hero drifts apart as you leave it, and images settle in
+   as they enter. Needs scroll-driven animations (Chromium); elsewhere the stronger
+   entrance reveals above still apply. */
+@keyframes sky-drift {
+  to {
+    transform: translateY(9%);
+  }
+}
+@keyframes sun-recede {
+  to {
+    scale: 1.22;
+    opacity: 0.2;
+  }
+}
+@keyframes intro-lift {
+  to {
+    transform: translateY(-56px);
+    opacity: 0;
+  }
+}
+@keyframes image-settle {
+  from {
+    scale: 1.16;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    :root[data-motion='on'] {
+      .sky {
+        animation: sky-drift linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 90vh;
+      }
+      .sun-disc {
+        animation:
+          sunrise 1.8s cubic-bezier(0.16, 0.72, 0.25, 1),
+          sun-recede linear both;
+        animation-timeline: auto, scroll(root);
+        animation-range: normal, 0 80vh;
+      }
+      .intro {
+        animation: intro-lift linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 60vh;
+      }
+      .kit img,
+      .stage .desktop img {
+        animation: image-settle linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
     }
   }
 }
